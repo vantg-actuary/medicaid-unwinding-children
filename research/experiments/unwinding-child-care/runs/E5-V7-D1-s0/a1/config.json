@@ -1,0 +1,11 @@
+{
+ "spec": "dose",
+ "group": "low200",
+ "contrast": "main",
+ "dose_col": "dose",
+ "dose_form": "cont",
+ "policy": 0,
+ "drop_years": "none",
+ "with_az": 1,
+ "unweighted": 0
+}

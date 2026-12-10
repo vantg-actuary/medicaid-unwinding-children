@@ -1,0 +1,103 @@
+{
+ "sample_rows_total": 431222,
+ "sample_states": 51,
+ "low_post_uninsured": 13.29418030737782,
+ "low_ref_uninsured": 10.710010267025163,
+ "low_post_gap": 16.603351099136187,
+ "low_ref_gap": 12.390822366003675,
+ "e6_attempt": "a2",
+ "e6": {
+  "test/public_wild_p": 0.40640640640640646,
+  "test/public_wild_p_max": 0.6816816816816816,
+  "test/public_perm_p": 0.3305,
+  "test/public_perm_p_max": 0.6115,
+  "test/public_perm_b": -1.344867740103082,
+  "test/public_loo_min": -3.0937019079279247,
+  "test/public_loo_max": -0.7925868691284021,
+  "test/preventive_wild_p": 0.7487487487487487,
+  "test/preventive_wild_p_max": 0.987987987987988,
+  "test/preventive_perm_p": 0.77475,
+  "test/preventive_perm_p_max": 0.9855,
+  "test/preventive_perm_b": 0.17712925904897722,
+  "test/preventive_loo_min": -0.6618165036999031,
+  "test/preventive_loo_max": 0.4833810509308745,
+  "test/unmet_wild_p": 0.06956956956956957,
+  "test/unmet_wild_p_max": 0.46046046046046046,
+  "test/unmet_perm_p": 0.14200000000000002,
+  "test/unmet_perm_p_max": 0.4205,
+  "test/unmet_perm_b": 0.6698107975679414,
+  "test/unmet_loo_min": 0.3353564517451115,
+  "test/unmet_loo_max": 1.0457719414691202,
+  "test/gap_wild_p": 0.5780780780780781,
+  "test/gap_wild_p_max": 0.933933933933934,
+  "test/gap_perm_p": 0.495,
+  "test/gap_perm_p_max": 0.8915,
+  "test/gap_perm_b": 0.7939865387497749,
+  "test/gap_loo_min": 0.23370656017419725,
+  "test/gap_loo_max": 2.3887685678331243,
+  "test/uninsured_wild_p": 0.8908908908908909,
+  "test/uninsured_wild_p_max": 0.92992992992993,
+  "test/uninsured_perm_p": 0.72975,
+  "test/uninsured_perm_p_max": 0.877,
+  "test/uninsured_perm_b": -0.16259783380139545,
+  "test/uninsured_loo_min": -0.47926387257540987,
+  "test/uninsured_loo_max": 0.9063562021509165
+ },
+ "dose_pct_min": -2.841719069982851,
+ "dose_pct_max": 27.18600359138069,
+ "dose_pct_q1": 6.8773914618692675,
+ "dose_pct_q3": 16.868713396814734,
+ "x1": {
+  "y_gap": {
+   "slope": 0.9681972995257292,
+   "se": 0.7651798438962862,
+   "lo95": -0.570299890445628,
+   "hi95": 2.506694489497086,
+   "intercept": 3.002299812685984,
+   "pearson_r": 0.0921916038274544,
+   "states": 50
+  },
+  "y_preventive": {
+   "slope": 0.0401788600238727,
+   "se": 1.0494535184718117,
+   "lo95": -2.069888860726596,
+   "hi95": 2.150246580774341,
+   "intercept": 2.060189717117677,
+   "pearson_r": -0.0204431191513688,
+   "states": 50
+  },
+  "y_public": {
+   "slope": -1.7865562872933245,
+   "se": 0.8636656043497788,
+   "lo95": -3.5230723703635274,
+   "hi95": -0.0500402042231213,
+   "intercept": 0.0007283270258803,
+   "pearson_r": -0.2686275388521788,
+   "states": 50
+  },
+  "y_uninsured": {
+   "slope": 0.2212258216521339,
+   "se": 0.6106208015420059,
+   "lo95": -1.006509585656591,
+   "hi95": 1.448961228960859,
+   "intercept": 2.2652290290788555,
+   "pearson_r": -0.0039313063409005,
+   "states": 50
+  },
+  "y_unmet": {
+   "slope": 0.4273378324913789,
+   "se": 0.308304526998531,
+   "lo95": -0.192549965424766,
+   "hi95": 1.0472256304075238,
+   "intercept": -0.8704526201399724,
+   "pearson_r": 0.1421053728244194,
+   "states": 50
+  }
+ },
+ "ext_summary": {
+  "x2_states": 17,
+  "x2_corr_with_dose": 0.73053030437821,
+  "low_income_children_2024_2025": 25727323.598600656,
+  "seconds": 258.27169156074524
+ }
+}

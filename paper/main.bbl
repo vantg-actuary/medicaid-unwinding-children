@@ -1,0 +1,124 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{bensken2025unwinding}
+Bensken, W.P., Dankovchik, J., Fein, H.L., Duhon, G., Sills, M.R.: {Unwinding
+  of Continuous Medicaid Coverage Among Pediatric Community Health Center
+  Patients}. JAMA Network Open  \textbf{8}(2),  e2458155 (2025).
+  \doi{10.1001/jamanetworkopen.2024.58155}
+
+\bibitem{bensken2026care}
+Bensken, W.P., Dankovchik, J., Fein, H.L., Duhon, G., Sills, M.R.: {Health Care
+  Use for Pediatric Community Health Center Patients During Medicaid Coverage
+  Unwinding}. Academic Pediatrics  \textbf{26}(4),  103263 (2026).
+  \doi{10.1016/j.acap.2026.103263}
+
+\bibitem{callaway2024continuous}
+Callaway, B., Goodman-Bacon, A., Sant'Anna, P.H.C.: {Difference-in-Differences
+  with a Continuous Treatment}. arXiv:2107.02637 (2021).
+  \doi{10.48550/ARXIV.2107.02637}
+
+\bibitem{cameron2008bootstrap}
+Cameron, A.C., Gelbach, J.B., Miller, D.L.: {Bootstrap-Based Improvements for
+  Inference with Clustered Errors}. Review of Economics and Statistics
+  \textbf{90}(3),  414--427 (2008). \doi{10.1162/rest.90.3.414}
+
+\bibitem{chua2025medication}
+Chua, K.P., Constantin, J., Kenney, G.M., Conti, R.M., Simon, K.: {Changes in
+  Chronic Medication Dispensing to Children and Young Adults During Medicaid
+  Unwinding}. Pediatrics  \textbf{155}(6),  e2024070380 (2025).
+  \doi{10.1542/peds.2024-070380}
+
+\bibitem{dasgupta2025ending}
+Dasgupta, K., Solomon, K.T.: {The Effect of Ending the Pandemic‐Related
+  Mandate of Continuous Medicaid Coverage on Health Insurance Coverage and
+  Economic Well‐Being}. Health Services Research  \textbf{61}(1),  1--11
+  (2026). \doi{10.1111/1475-6773.70021}
+
+\bibitem{ding2024undercount}
+Ding, D., Sommers, B.D., Glied, S.A.: {Unwinding And The Medicaid Undercount:
+  Millions Enrolled In Medicaid During The Pandemic Thought They Were
+  Uninsured}. Health Affairs  \textbf{43}(5),  725--731 (2024).
+  \doi{10.1377/hlthaff.2023.01069}
+
+\bibitem{eliason2025chip}
+Eliason, E., Nelson, D., Vasan, A.: {Continuous Eligibility Policies And CHIP
+  Structure Affected Children's Coverage Loss During Medicaid Unwinding}.
+  Health Affairs  \textbf{44}(3),  288--295 (2025).
+  \doi{10.1377/hlthaff.2024.01099}
+
+\bibitem{eliason2025chipenroll}
+Eliason, E.L., Nelson, D.B., Vasan, A.: {Children's Enrollment in Children's
+  Health Insurance Program (CHIP) Coverage During the Medicaid Unwinding}.
+  Health Services Research  \textbf{61}(2), ~1--7 (2026).
+  \doi{10.1111/1475-6773.70078}
+
+\bibitem{eliason2025continuous}
+Eliason, E.L., Nelson, D.B., Wood, J., Strane, D., Vasan, A.: {Children's
+  Continuous Medicaid Eligibility During COVID-19 and Health Care Access, Use,
+  and Barriers to Care}. JAMA Health Forum  \textbf{6}(6),  e251376 (2025).
+  \doi{10.1001/jamahealthforum.2025.1376}
+
+\bibitem{eliason2026development}
+Eliason, E.L., Vasan, A.: {Continuous Medicaid During COVID-19 and Children's
+  Health, Development, and Academic Outcomes}. Academic Pediatrics p. 103463
+  (2026). \doi{10.1016/j.acap.2026.103463}
+
+\bibitem{ghandour2018nsch}
+Ghandour, R.M., Jones, J.R., Lebrun-Harris, L.A., Minnaert, J., Blumberg, S.J.,
+  Fields, J., Bethell, C., Kogan, M.D.: {The Design and Implementation of the
+  2016 National Survey of Children's Health}. Maternal and Child Health Journal
+   \textbf{22}(8),  1093--1102 (2018). \doi{10.1007/s10995-018-2526-x}
+
+\bibitem{lyu2025continuous}
+Lyu, W., Wehby, G.L.: {Effects of Continuous Medicaid Coverage in 2020--2023 on
+  Children's Health Insurance Coverage, Access to Care, Health Services Use by
+  Type, and Health Status}. Health Services Research  \textbf{61}(1),  e70034
+  (2026). \doi{10.1111/1475-6773.70034}
+
+\bibitem{maccallum2025continuous}
+MacCallum-Bridges, C.L., Admon, L.K., Patrick, S.W., Kozhimannil, K.B., Daw,
+  J.R.: {Continuous Medicaid Eligibility, Child Insurance, and Health Care
+  Use}. Pediatrics  \textbf{157}(1),  e2025072529 (2026).
+  \doi{10.1542/peds.2025-072529}
+
+\bibitem{mcintyre2025unwinding}
+McIntyre, A., Morein, M., Kim, J., Figueroa, J.F., Sommers, B.D.: {US Coverage
+  Changes During Medicaid Unwinding in 2023}. JAMA Health Forum
+  \textbf{6}(10),  e253887 (2025). \doi{10.1001/jamahealthforum.2025.3887}
+
+\bibitem{mcintyre2024access}
+McIntyre, A., Sommers, B.D., Aboulafia, G., Phelan, J., Orav, E.J., Epstein,
+  A.M., Figueroa, J.F.: {Coverage and Access Changes During Medicaid
+  Unwinding}. JAMA Health Forum  \textbf{5}(6),  e242193 (2024).
+  \doi{10.1001/jamahealthforum.2024.2193}
+
+\bibitem{rambachan2023credible}
+Rambachan, A., Roth, J.: {A More Credible Approach to Parallel Trends}. Review
+  of Economic Studies  \textbf{90}(5),  2555--2591 (2023).
+  \doi{10.1093/restud/rdad018}
+
+\bibitem{ramos2026thresholds}
+Ramos, C.R., Ji, X., Wen, H., Cummings, J.R.: {Medicaid/CHIP Income Thresholds
+  And Health Services Use Among Children In Low-Income Households, 2016--23}.
+  Health Affairs  \textbf{45}(9),  1018--1026 (2026).
+  \doi{10.1377/hlthaff.2025.01634}
+
+\bibitem{rome2026medication}
+Rome, B.N., Han, J., McIntyre, A., Kesselheim, A.S., Sommers, B.D.: {Changes in
+  Medication Use During Medicaid Continuous Enrollment and Unwinding}. JAMA
+  Health Forum  \textbf{7}(1),  e255890 (2026).
+  \doi{10.1001/jamahealthforum.2025.5890}
+
+\bibitem{roth2022pretest}
+Roth, J.: {Pretest with Caution: Event-Study Estimates after Testing for
+  Parallel Trends}. American Economic Review: Insights  \textbf{4}(3),
+  305--322 (2022). \doi{10.1257/aeri.20210236}
+
+\bibitem{rubin1987multiple}
+Rubin, D.B.: {Multiple Imputation for Nonresponse in Surveys}. Wiley (1987).
+  \doi{10.1002/9780470316696}
+
+\end{thebibliography}

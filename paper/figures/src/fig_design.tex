@@ -1,0 +1,48 @@
+\documentclass[tikz,border=3pt]{standalone}
+\input{preamble}
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize, text=hink},
+  box/.style={draw=hink!70, fill=white, rounded corners=2pt, line width=0.5pt, minimum height=9mm,
+              text width=25mm, align=center, inner sep=2pt},
+  data/.style={box, draw=hdeep!60, fill=hlilac!25, rounded corners=3pt},
+  plan/.style={box, draw=hmain, fill=hmain!10, line width=0.7pt, text width=31mm},
+  chk/.style={box, draw=hslate, fill=hslate!12, text width=31mm},
+  expl/.style={box, draw=hteal, fill=hteal!10, text width=31mm},
+  flow/.style={-{Latex[length=1.5mm,width=1.2mm]}, line width=0.5pt, draw=hink!75}]
+
+% column 1: sources
+\node[data] (cms)  at (0, 0) {CMS monthly child enrollment, 50 states};
+\node[data] (ren)  at (0, -2.45) {CMS renewal outcomes};
+\node[data] (nsch) at (0, -3.55) {NSCH 2016--2025, 431{,}222 children};
+% column 2: measures
+\node[box] (dose) at (3.05, 0) {Dose: decline, Mar 2023 to Jun 2024};
+\node[box] (proc) at (3.05, -2.45) {Procedural removal rate, 17 states};
+\node[box] (grp)  at (3.05, -3.55) {Income groups, ${<}200\%$ and ${\ge}400\%$};
+% column 3: analyses
+\node[plan] (a1)  at (7.25, 0) {Dose design, claims C0 to C4};
+\node[chk]  (chk) at (7.25, -1.1) {Design check and resampling};
+\node[expl] (x1)  at (7.25, -2.45) {X1 first stage, X2 procedural exposure};
+\node[expl] (x3)  at (7.25, -3.55) {X3 income comparison, subgroups, X4 size};
+
+\begin{scope}[on background layer]
+\node[group, fit=(a1)(chk), inner sep=3pt] (gplan) {};
+\node[group, fit=(x1)(x3), inner sep=3pt, draw=hteal!70] (gexp) {};
+\end{scope}
+\node[grouplabel] at (gplan.north west) {Planned, frozen before outcomes were read};
+\node[grouplabel, text=hteal!60!black, anchor=north east] at (gexp.south east) {Exploratory, after the planned results};
+
+\draw[flow] (cms) -- (dose);
+\draw[flow] (ren) -- (proc);
+\draw[flow] (nsch) -- (grp);
+\draw[flow] (dose) -- (a1);
+\draw[flow] (proc) -- (x1);
+\draw[flow] (grp) -- (x3);
+\draw[flow] (a1) -- (chk);
+% the dose also feeds X1; the low-income group also feeds the dose design
+\draw[flow] ($(dose.east)+(0,-1.5mm)$) -- ++(0.35,0) |- ($(x1.west)+(0,1.5mm)$);
+\draw[flow] ($(grp.east)+(0,1.5mm)$) -- ++(0.75,0) |- ($(a1.west)+(0,-1.5mm)$);
+\end{tikzpicture}
+\end{document}

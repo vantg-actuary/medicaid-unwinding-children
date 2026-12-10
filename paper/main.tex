@@ -1,0 +1,194 @@
+% TAIMMA 2027 (Springer CCIS), paper 40, camera-ready version. Springer LNCS format (llncs.cls, splncs04.bst).
+% Every number in this file comes from tables/*.tex, numbers.json or the analysis files named in README.md.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hyphens]{url}
+\usepackage{cite}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.86}
+% Public repository of the study (plan, file hashes, code, run records).
+\newcommand{\repourl}{\url{https://github.com/vantg-actuary/medicaid-unwinding-children}}
+
+\begin{document}
+
+\title{What State Disenrollment Counts Miss: Children's Coverage and Care After the Medicaid Unwinding, 2016--2025}
+\titlerunning{What State Disenrollment Counts Miss}
+
+\author{\mbox{Dinh Quan Nguyen\inst{1}} \and
+\mbox{Gia Van To\inst{2}} \and
+\mbox{Thanh-Minh Nguyen\inst{3}} \and
+\mbox{Kien Vu\inst{4}}}
+\authorrunning{D. Q. Nguyen et al.}
+\institute{Posts and Telecommunications Institute of Technology, 122 Hoang Quoc Viet Street, Hanoi, Vietnam\\
+\email{quannd@ptit.edu.vn} \and
+Universit\'e Claude Bernard Lyon 1, Lyon, France\\
+\email{vantogia@gmail.com} \and
+University of Medicine and Pharmacy at Ho Chi Minh City, 217 Hong Bang Street, Ho Chi Minh City, Vietnam\\
+\email{minhdc1712@gmail.com} \and
+Northwestern University, Evanston, IL 60208, USA\\
+\email{understandingbymyself@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+When pandemic protections ended in April 2023, US states began rechecking Medicaid eligibility and removed millions of children, many because a renewal form went unanswered rather than because they had stopped qualifying. Did these children lose coverage and miss care? The obvious design compares states: those that removed more children should show larger losses in survey data. We fixed such a design in advance, linking state enrollment records to the National Survey of Children's Health 2016--2025 (431{,}222 children). It could not answer the question, and a simple check shows why. In states that removed more children, the survey recorded only about a quarter to a third of the coverage loss the counts implied: the counts measure removals more than lasting loss, for reasons the data cannot separate (possibly quick re-enrollment, among others). Comparing income groups instead of states gives a clearer, though exploratory and not causal, picture. After the unwinding, coverage gaps rose 2 to 3 points more among low-income children than among higher-income children under all five reference periods, with no detectable change among children in between. Among low-income children under 6, the age with the most scheduled check-ups, preventive visits fell relative to higher-income peers under all four reference periods tested. Administrative counts of removals should not stand in for coverage loss until they are shown to predict it.
+\keywords{Medicaid \and Child health services \and Administrative data \and Measurement validity \and Difference-in-differences}
+\end{abstract}
+
+\section{Introduction}
+
+During the COVID-19 public health emergency, US states could not remove anyone from Medicaid. When this continuous enrollment condition ended on 31 March 2023, states resumed eligibility checks, and over the next 15 months child enrollment in Medicaid and the Children's Health Insurance Program (CHIP) changed by between $+2.8\%$ and $-27.2\%$ across states. Many were removed for procedural reasons, such as a renewal form that never arrived, rather than because they had become ineligible: in the 17 states with complete renewal reports, a median 21.1\% of renewals due ended in a procedural removal (Sect.~\ref{sec:exposure}). For pediatricians the question is concrete: did children who lost coverage miss the well-child visits, screenings and immunizations that the visit schedule concentrates in the first years of life? States now deciding whether to adopt multi-year continuous eligibility for young children need that answer.
+
+The evidence stops short of it. National survey estimates of the unwinding end in 2023 and find coverage changes for low-income children that are not statistically distinguishable from zero~\cite{mcintyre2025unwinding}. Clinic and pharmacy studies show that children disenrolled to uninsurance had fewer preventive visits~\cite{bensken2026care} and that chronic medication therapy was disrupted~\cite{chua2025medication}, but they describe patients of particular providers or payers, not the child population. Studies with the National Survey of Children's Health (NSCH), the survey that measures preventive visits and unmet need for all US children, examine the onset of continuous eligibility in 2020, not its end~\cite{lyu2025continuous,maccallum2025continuous,eliason2025continuous,eliason2026development}.
+
+The natural design combines two sources: the administrative count of how many children each state removed, and the survey's report of children's coverage and care. States that removed more children should show larger losses. We specified this dose design and its decision rules before any survey year after 2022 was read. When it came out inconclusive, we asked a question that applies to any such design and can be answered before any effect on care is estimated: does the administrative exposure predict the survey's own measure of what it should change (Fig.~\ref{fig:design})? It largely does not, and a comparison of income groups instead of states tells a clearer story.
+
+\begin{itemize}
+\item The planned design is inconclusive for every outcome; its minimum detectable effect for preventive visits is 3.2 points per 10-point dose, against a smallest effect of interest of 1 point (Sect.~\ref{sec:planned}).
+\item If a state's child enrollment fell by a tenth, the share of its low-income children with public coverage should have fallen by about a tenth too; the survey shows about a quarter to a third of that fall, so the dose measures removals more than coverage loss (Sect.~\ref{sec:exposure}).
+\item Comparing income groups instead of states, low-income children had a larger rise in coverage gaps after the unwinding than higher-income children, across reference periods and after reweighting; among children aged 0 to 5, preventive visits fell relative to higher-income peers. Both results are exploratory (Sect.~\ref{sec:national}).
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{The end of continuous enrollment.} McIntyre et al.~\cite{mcintyre2025unwinding} use the National Health Interview Survey to 2023 and find, for low-income people aged 0 to 18, an unwinding trend in uninsurance of 1.15 points per quarter with an interval that includes zero. In a survey of low-income adults in four Southern states in late 2023, 5.4\% of their children who had Medicaid had lost it~\cite{mcintyre2024access}. Dasgupta and Solomon~\cite{dasgupta2025ending} use the same kind of design as ours for adults, state-month disenrollment against survey-reported coverage, and find that enrollment fell without a detectable rise in uninsurance. Child enrollment fell less in states that already had twelve-month continuous eligibility and in states without a combination CHIP program~\cite{eliason2025chip,eliason2025chipenroll}. Among pediatric patients of community health centers, 8.7\% moved from Medicaid to uninsurance by March 2024~\cite{bensken2025unwinding}, and those who did had 0.41 times as many preventive visits~\cite{bensken2026care}. A state-dose design did detect effects in pharmacy data: children in the states with the largest enrollment losses lost more days of therapy for one of five chronic medication classes and paid cash more often for three~\cite{chua2025medication}; prescriptions reimbursed by Medicaid also fell~\cite{rome2026medication}.
+
+\paragraph{Continuous eligibility and the NSCH.} Four studies estimate the effect of the onset of continuous eligibility with the NSCH: fewer coverage gaps, less unmet need or more usable coverage, and no detectable change in preventive visits~\cite{lyu2025continuous,maccallum2025continuous,eliason2025continuous,eliason2026development}; Lyu and Wehby~\cite{lyu2025continuous} include 2023 as a single post-period year. A related study links state income thresholds to NSCH service use~\cite{ramos2026thresholds}. None uses the 2024 or 2025 survey or state variation in the unwinding. Surveys undercount Medicaid, and many enrollees report being uninsured~\cite{ding2024undercount}, which bears on any design that compares enrollment records with reported coverage.
+
+\section{Data and Design}
+\label{sec:design}
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_design.pdf}
+\caption{Three public sources are combined at the state level. The dose design (purple) and its decision rules were frozen before any survey year after 2022 was read. The exploratory analyses (teal) came after the planned results (Sect.~\ref{sec:design}).}
+\label{fig:design}
+\end{figure}
+
+\paragraph{Survey.} The NSCH is an annual address-based survey of one randomly selected child per household, with state-representative weights~\cite{ghandour2018nsch}. We use the ten topical public-use files 2016--2025: 431{,}222 children in 51 state units. The family poverty ratio is multiply imputed by the Census Bureau in six implicates; every model is fitted once per implicate and combined by Rubin's rules~\cite{rubin1987multiple}. The study group is children under 200\% of the federal poverty level, most of whom are income-eligible for Medicaid or CHIP; children at 400\% or more form a placebo and comparison group (Table~\ref{tab:sample}).
+
+\paragraph{Outcomes.} Each is coded 0 or 100, so coefficients are percentage points: \emph{preventive visit} (any preventive check-up in the past 12 months), \emph{unmet need} (needed health care that was not received), \emph{insurance gap} (not insured for all 12 months), \emph{uninsured now}, and \emph{public coverage}. Four secondary outcomes were also pre-specified: problems paying medical bills, a usual place for sick care, any emergency department visit, and a personal doctor or nurse. The filter question of the preventive visit item was reworded in 2018 only, so that year is left out of every preventive visit model (decided before any post-2022 year was read).
+
+\paragraph{Exposure.} From the monthly state Medicaid and CHIP enrollment reports of the Centers for Medicare \& Medicaid Services, the \emph{dose} is the percentage decline in child enrollment from March 2023 (the last month of continuous enrollment) to June 2024, in units of 10 points (Fig.~\ref{fig:exposure}a). Its denominator is each state's child enrollment in March 2023, all incomes and both programs. It is a net decline, not a count of removals: children enrolling for the first time or re-enrolling after a removal offset removals, so a state can remove many children and still show a small decline. The NSCH asks about the past 12 months and is fielded from about the middle of each year, so the 2024 survey covers months both before and after many removals; we therefore pool 2024--2025 and compare it with 2021--2022, when coverage was protected throughout the recall window. Arizona reports no child enrollment before mid-2024 and is excluded, leaving 49 states and the District of Columbia; the interquartile range is 6.9\% to 16.9\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_exposure.pdf}
+\caption{In states that disenrolled more children, the survey showed far smaller losses of public coverage than the counts implied. (a) Decline in child Medicaid and CHIP enrollment, March 2023 to June 2024 (Arizona, hatched, reports no child enrollment before mid-2024). (b) Change in survey-reported public coverage among children under 200\% of poverty, 2021--2022 to 2024--2025, against the decline; one point per state, sized by its number of low-income children, with the weighted least squares line (slope $-1.79$ points per 10-point decline, 95\% interval $-3.52$ to $-0.05$). Proportional pass-through would give a slope of $-6.68$ points per 10-point decline.}
+\label{fig:exposure}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The low-income group shrank and its coverage worsened. Children under 200\% and at 400\% or more of the poverty level, by period; unweighted counts and survey-weighted shares are averaged over the six poverty-ratio implicates (preventive visits exclude 2018).}
+\label{tab:sample}
+\small\setlength{\tabcolsep}{3pt}
+\input{tables/sample.tex}
+\end{table}
+
+\paragraph{Planned model.} Among low-income children $i$ in state $s$ and survey year $t$, a weighted linear probability model
+\begin{equation}
+y_{ist} = \alpha_s + \gamma_t + x_{ist}^{\top}\beta + \sum_{p \in \mathcal{P}} \theta_p\, D_s\, \mathbf{1}[t \in p] + \varepsilon_{ist},
+\end{equation}
+with state and survey-year fixed effects, child covariates $x$ (age, sex, race and ethnicity, highest adult education, special health care needs), the state dose $D_s$ and periods $\mathcal{P}$: 2016--2019, 2020 (onset), 2023 (partly exposed) and 2024--2025 (post), against 2021--2022, when coverage was protected for the whole 12-month recall window. The estimate is $\theta_{\text{post}}$, weighted by the child survey weight; with no untreated state, it is an average response to the dose under parallel trends across dose levels and linearity~\cite{callaway2024continuous}. Standard errors are clustered by state, with a $t$ reference on 49 degrees of freedom. Preventive visit (C1) and unmet need (C2) form the confirmatory family, each tested at 0.025 with a 97.5\% interval; public coverage (C0), insurance gap and uninsurance (C3) and the placebo group (C4) are secondary. A \emph{design check} tests jointly that the dose by year coefficients are equal within 2016--2019 and that the 2021 coefficient is zero; if it rejects at 0.05, the plan reports the estimate for that outcome as not credible. Resampling adds a wild cluster bootstrap~\cite{cameron2008bootstrap} and a permutation of the dose across states, each run per implicate; we report the median $p$ over implicates in the table and the largest in the text. The smallest effect of interest, 1 point per 10-point dose, was a judgement fixed in the plan, not a published threshold. The plan also fixed eight sensitivity variants, a triple difference with higher-income children, and a control for prior state continuous eligibility policy.
+
+\paragraph{Pipeline check.} Before the post-2022 years were opened, we approximated a published NSCH estimate of continuous eligibility, $-3.1$ points on insurance gaps for publicly against privately insured children~\cite{maccallum2025continuous}. With employer-insured children as the comparison, 2020 left out and our own covariates, we obtained $-2.73$ ($-3.71$ to $-1.74$), within the preset tolerance of 1.5 points.
+
+\paragraph{Exploratory analyses.} All analyses below came after the planned results and are exploratory. The first, a comparison of low-income with higher-income children by survey year without the dose (X3), was estimated and read before any of the others were written down. Three written protocols, each completed before the analyses it lists were run, then added: (X1) the state-level change in each outcome against the dose, with a proportional pass-through benchmark (the fall in low-income public coverage expected if it fell in proportion to child enrollment, $-0.1$ times the state's 2021--2022 low-income public coverage share per 10-point dose), an exposure measured over the survey's own windows, and a placebo on pre-period changes; (X2) the planned model with the procedural disenrollment rate (removals for procedural reasons over renewals due, all ages) as the exposure; for X3, a design check, other reference periods, a linear trend fitted on 2016--2019, a relative-magnitude bound, reweighting of low-income children in every year to their 2021--2022 covariate mix, other income bands, and the age and special health care needs subgroups named in the plan; and (X4) the size of X3 estimates in children. The income comparison (X3) fits, among children under 200\% ($L_i = 1$) and at 400\% or more ($L_i = 0$) of poverty,
+\begin{equation}
+y_{ist} = \alpha_s + \gamma_t + x_{ist}^{\top}\beta + \lambda L_i + \sum_{p \in \mathcal{P}} \delta_p\, L_i\, \mathbf{1}[t \in p] + \varepsilon_{ist},
+\end{equation}
+with the covariates, weights, periods and state-clustered errors of the planned model (51 state clusters, so the intervals reflect variation across states), and reports $\delta_{\text{post}}$. It identifies a differential change only if, without the unwinding, the two income groups would have moved in parallel and their composition had not changed in ways related to the outcome; the design check (the same test as for the dose, on the $L_i \times$ year coefficients), the trend fitted on 2016--2019, the relative-magnitude bound and the reweighting probe these assumptions but cannot confirm them. We read $\delta_{\text{post}}$ as an association, not a causal effect. Two of these protocols were written after rounds of internal review; an earlier trend correction anchored on 2022 and an earlier, overstated pass-through benchmark were replaced and are reported in the analysis files.
+
+\section{Results}
+
+\subsection{The planned dose design}
+\label{sec:planned}
+
+\begin{table}[t]
+\centering
+\caption{The planned dose design is inconclusive for every outcome. Percentage points per 10-point larger decline in state child enrollment, 2024--2025 against 2021--2022, children under 200\% of poverty; 97.5\% intervals for the confirmatory claims C1 and C2, 95\% otherwise. Wild: wild cluster bootstrap (999 draws); Perm.: permutation of the dose across states (2000 draws); both median $p$ over the six implicates. MDE: minimum detectable effect at 80\% power. $^a$The design check rejects at 0.05, so the plan reports this estimate as not credible; for unmet need the triple difference is shown below.}
+\label{tab:planned}
+\small\setlength{\tabcolsep}{2.6pt}
+\input{tables/planned.tex}
+\end{table}
+
+Table~\ref{tab:planned} shows no detectable association with the dose for any outcome. For preventive visits the coefficient is 0.18 points per 10-point larger decline ($-2.21$ to 2.57). For unmet need it is 0.67 ($-0.37$ to 1.71), but its design check rejects ($p = 0.041$), as does that of public coverage ($p = 0.028$); the triple difference for unmet need is 0.39 ($-0.53$ to 1.30). None of these results is a null: a 97.5\% interval inside $\pm 1$ point required a standard error under 0.43, and the preventive visit standard error is 1.03, so the design could detect only effects of 3.2 points per 10-point dose or more. Resampling agrees with the analytic intervals: median wild bootstrap $p$-values range from 0.07 (unmet need) to 0.89 and permutation $p$-values from 0.14 to 0.77, and the largest $p$ over implicates is at least 0.42 for every outcome. Leaving out one state at a time moves the preventive visit coefficient between $-0.66$ and 0.48. Without any comparison group, the planned pre-post arm shows the national change among low-income children: public coverage $-2.60$ ($-4.44$ to $-0.75$), insurance gap 4.17 (2.73 to 5.60), uninsured now 2.53 (1.43 to 3.63) and preventive visit 1.52 ($-0.17$ to 3.22). For public coverage, whose design check rejects, the triple difference is $-0.76$ ($-4.59$ to 3.07). In the placebo group of higher-income children, preventive visits and unmet need show no association, but insurance gaps do, 0.96 (0.22 to 1.70) per 10 points, more than among low-income children: the dose tracks something that also reaches children who are rarely eligible for Medicaid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_event.pdf}
+\caption{Low-income children's insurance gaps and uninsurance rose after the unwinding relative to higher-income children, while the state dose shows no pattern. Coefficients by survey year with 95\% intervals, reference 2022 (open circle). Top row: the planned dose design, per 10-point larger enrollment decline. Bottom row: children under 200\% against children at 400\% or more of poverty, no dose (exploratory). Light shading marks 2023, partly exposed; darker shading 2024--2025.}
+\label{fig:event}
+\end{figure}
+
+Fig.~\ref{fig:event} (top row) shows the year-by-year coefficients of the dose design: none of the four outcomes shown departs from its pre-period range after 2023. Fig.~\ref{fig:robust} shows that no planned variant changes the conclusion. Of the 40 sensitivity estimates (eight variants, five outcomes; seven variants are drawn), one excludes zero: unmet need among children under 300\% of poverty, 0.72 (0.16 to 1.27). The triple difference, which absorbs any shock common to all children of a state and year, and the control for states' earlier continuous eligibility policy leave every coefficient near zero. Among the four secondary outcomes, only any emergency department visit has an interval that excludes zero, $-2.74$ ($-5.20$ to $-0.29$), and the design checks of all four reject. In all, the dose fails its own design check for 6 of 9 outcomes, which is itself evidence that states with larger declines were on different paths before 2023.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_robust.pdf}
+\caption{Every planned variant leaves the dose estimate inside a wide interval around zero, with one exception (unmet need under 300\% of poverty). Dose coefficient per 10-point larger enrollment decline, 2024--2025 against 2021--2022, with 95\% intervals, for the planned model (diamond) and every planned variant in the same units; the variant comparing the top with the bottom third of states is in other units and not shown.}
+\label{fig:robust}
+\end{figure}
+
+\subsection{What the dose measures}
+\label{sec:exposure}
+
+The design assumes that a state's administrative decline measures how many of its low-income children lost coverage. Fig.~\ref{fig:exposure}b tests this assumption. Across the 50 units, a 10-point larger enrollment decline goes with a 1.79-point larger fall in survey-reported public coverage ($-3.52$ to $-0.05$). If low-income public coverage had fallen in proportion to child enrollment, the fall would have been 6.68 points per 10-point decline: in 2021--2022, 66.8\% of low-income children had public coverage (averaged over states, weighted by their number of low-income respondents), and a 10\% proportional fall removes a tenth of that share, $0.1 \times 66.8 = 6.68$ points. The survey shows 27\% of that benchmark (1\% to 53\%; the interval treats the benchmark as fixed, and the slope uses heteroskedasticity-robust errors across states). The decline is measured from the March 2023 peak while the survey compares 2021--2022 with 2024--2025; with enrollment change measured over those same windows (49 units, correlation with the dose 0.95) the slope is $-2.13$ ($-3.88$ to $-0.38$), 32\% of its benchmark (6\% to 58\%). The same dose does not predict the change in public coverage between 2016--2017 and 2018--2019, before the pandemic (0.04, $-2.39$ to 2.47). The weak correlation across states ($r = -0.27$) partly reflects sampling noise, since each state has a median of about 470 low-income children per two-year period, but noise in the outcome does not bias the slope, and it is the slope that falls short. For uninsurance the slope is 0.22 ($-1.01$ to 1.45). The benchmark is a reference, not a prediction: it assumes that removed children were like other enrollees, that all of them were under 200\% of poverty, and that the survey reports public coverage correctly. Removals of children above 200\% (some are in CHIP) or of children not in the survey's population would lower the expected fall, so the shortfall is partly a property of the benchmark.
+
+The procedural disenrollment rate is a more direct measure of children removed for paperwork, but it counts all ages. Only 17 states report a complete monthly series from April 2023 to June 2024; with this exposure every coefficient is near zero, for instance $-0.13$ ($-0.77$ to 0.51) points of uninsurance per 10 points of procedural disenrollment. Relaxing the rule to 12 of 15 months gives 50 units and the same picture (all Webb wild bootstrap $p \ge 0.37$). Three explanations are possible, none tested here, and the data cannot separate them: removed children may have re-enrolled or moved to other coverage within months; some may have been no longer eligible or counted twice; and the survey undercounts Medicaid, with many enrollees reporting no coverage~\cite{ding2024undercount}.
+
+\subsection{The national comparison}
+\label{sec:national}
+
+\begin{table}[t]
+\centering
+\caption{Coverage gaps rose for low-income relative to higher-income children under every reference period; uninsurance depends on the reference (exploratory). Children under 200\% against children at 400\% or more of poverty, 2024--2025 against the reference, percentage points with 95\% intervals beneath. Pre-trend: against 2021--2022 after removing a linear trend fitted on 2016--2019. Breakdown $\bar{M}$: the multiple of the largest pre-period year-to-year change by which departures from parallel trends may grow each year after 2022 before the interval includes zero (cumulative, centred on the contrast against 2021--2022; an approximation of the relative-magnitude restriction of~\cite{rambachan2023credible}).}
+\label{tab:income}
+\small\setlength{\tabcolsep}{3pt}
+\input{tables/income.tex}
+\end{table}
+
+Table~\ref{tab:income} and the bottom row of Fig.~\ref{fig:event} compare children under 200\% of poverty with children at 400\% or more. Against 2021--2022, low-income children had 2.92 more points of insurance gaps (1.50 to 4.35); against 2016--2019, 2.33 (1.18 to 3.48); after removing a 2016--2019 trend, 2.86 (0.59 to 5.13); against 2021 alone, 2.26 (0.63 to 3.89); and against 2019 alone, 2.06 (0.10 to 4.02). The design check does not reject ($p = 0.181$), and reweighting low-income children in every year to their 2021--2022 mix of age, sex, race and ethnicity, adult education and special health care needs leaves the estimate at 2.91 (1.43 to 4.40). The gradient by income is consistent with a coverage effect: children under 138\% of poverty show 3.21 (1.56 to 4.87), and children at 200\% to 399\%, many of whom are above Medicaid but within CHIP thresholds, show no detectable change, 0.25 ($-1.49$ to 1.99). The pre-period is not flat (2016 stands at 1.91 and 2022 is low, Fig.~\ref{fig:event}), and the estimate would lose significance if departures from parallel trends grew by 0.33 times the largest pre-period year-to-year change in each year after 2022. Under parallel trends, the five references correspond to about 530{,}000 to 750{,}000 additional low-income children with a coverage gap relative to the higher-income trend, from 25.73 million weighted children under 200\% of poverty in 2024--2025 (pooled range of the 95\% intervals, 26{,}000 to 1{,}319{,}000).
+
+Current uninsurance rose 1.85 points (0.80 to 2.91) against 2021--2022 and 2.64 (1.73 to 3.56) against 2016--2019, but only 1.06 ($-0.43$ to 2.55) against 2021 alone, and its breakdown multiple is 0.20: this estimate depends on the choice of reference. Weighted uninsurance among low-income children rose from 10.7\% to 13.3\% while the low-income group itself shrank (Table~\ref{tab:sample}). For preventive visits and public coverage the design check rejects, so the national comparison is not credible for them; unmet need did not change, 0.24 ($-0.47$ to 0.94).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_subgroups.pdf}
+\caption{Children aged 0 to 5 show the largest relative fall in preventive visits (exploratory). Children under 200\% against children at 400\% or more of poverty, 2024--2025 against 2021--2022, percentage points with 95\% intervals; age bands in purple, special health care needs in teal. In the full sample the design check rejects for public coverage and preventive visits.}
+\label{fig:subgroups}
+\end{figure}
+
+Fig.~\ref{fig:subgroups} shows the subgroups. Among children aged 0 to 5, preventive visits fell by 4.55 points relative to higher-income children against 2021--2022 ($-7.22$ to $-1.87$). This subgroup passes its own design check ($p = 0.758$), unlike the full sample, and the estimate survives a Holm adjustment across the 25 subgroup estimates, five outcomes in five subgroups (adjusted $p = 0.028$). It holds under the three other references tested: $-2.76$ ($-5.14$ to $-0.37$) against 2016--2019, $-4.37$ ($-7.48$ to $-1.26$) against 2021 alone, and $-6.91$ ($-13.50$ to $-0.31$) with a 2016--2019 trend. It is not only a recovery of the comparison group: against children aged 0 to 5 at 200\% to 399\% of poverty it is $-3.99$ ($-6.96$ to $-1.02$; design check $p = 0.839$). In raw terms, the share of low-income children aged 0 to 5 with a preventive visit went from 81.9\% in 2021--2022 to 79.5\% in 2024--2025, while that of children at 400\% or more went from 90.7\% to 92.8\%. The dose design at these ages is $-2.18$ ($-4.38$ to 0.02) per 10 points, but it shows no coverage change at the same ages. The age contrast with adolescents is $-4.15$ ($-7.92$ to $-0.38$).
+
+Coverage gaps rose among children aged 0 to 5 (3.99, 1.71 to 6.26) and 6 to 11 (3.44, 1.40 to 5.48) more than among adolescents (1.55, $-0.29$ to 3.40); the difference between ages 0 to 5 and 12 to 17 is 2.42 ($-0.04$ to 4.89), and for uninsurance the difference between ages 6 to 11 and 12 to 17 is 2.44 (0.18 to 4.71). Children with special health care needs lost more public coverage ($-4.08$, $-7.28$ to $-0.88$), in an outcome whose full-sample design check rejects.
+
+\section{Discussion}
+
+\paragraph{For child health.} Low-income children had a larger rise in coverage gaps after the unwinding than higher-income children, by about two to three points, across reference periods and after reweighting, with no detectable change among children at 200\% to 399\% of poverty. This is an exploratory association, not a causal estimate, and it rests on parallel trends between income groups. Whether the unwinding also cost children preventive care cannot be read from the planned design, which could detect only effects three times larger than the smallest effect of interest. The relative fall in preventive visits among children aged 0 to 5 is the result of most clinical interest, because young children have the most scheduled visits, screenings and immunizations to miss. It passes its subgroup design check, a multiplicity adjustment and all four reference periods tested, and is in the same direction as clinic data on disenrolled children~\cite{bensken2026care}, but it was not pre-specified as a claim. For a state weighing multi-year continuous eligibility for young children, the evidence here is consistent with a benefit and does not establish one.
+
+\paragraph{For evaluation with administrative exposures.} Combining administrative counts with survey outcomes is a common design for evaluating the unwinding~\cite{dasgupta2025ending}. It rests on an assumption that can be tested before any outcome is modeled: that the exposure predicts the survey's own measure of what the exposure should change, at a known fraction of proportional pass-through, with a placebo on earlier years. Here that fraction is about a quarter to a third. A state-dose design in pharmacy data~\cite{chua2025medication} did detect effects, perhaps because the outcome was measured among enrollees; in a population survey, removals that are reversed within months, removals of ineligible children and survey misreporting dilute the link. We suggest that such studies report this first stage against its pass-through benchmark, as in Fig.~\ref{fig:exposure}b, and that evaluations of continuous eligibility for young children use person-level enrollment histories linked to claims, where preventive visits, screenings and immunizations can be counted directly.
+
+\paragraph{Limitations.} The income comparison assumes that, without the unwinding, low-income and higher-income children's outcomes would have moved in parallel; other changes of 2023--2025, such as the end of pandemic-era income supports, may have affected low-income families more, and a design check that does not reject is weak evidence~\cite{roth2022pretest}. Our sensitivity to violations of parallel trends is limited to a linear pre-trend and an approximate relative-magnitude bound, under which the insurance-gap estimate survives departures up to 0.33 times the largest pre-period change; a full honest inference~\cite{rambachan2023credible} was not run. Independent validation with person-level enrollment histories or claims was not possible with public data. The low-income group shrank from 28.4 to 25.7 million weighted children; reweighting on observed characteristics does not address selection on unobserved ones. The relative-magnitude bound is an approximation of the published method, and survey misreporting of coverage may differ by income. The poverty ratio is imputed; Rubin's rules use 49 degrees of freedom without a small-sample adjustment, and resampling $p$-values are medians over implicates. The outcomes are reported by parents and are coarse: developmental screening and dental visits were not in the plan. The 2024 recall window still includes months before many children were removed.
+
+\paragraph{Pre-specification, deviations and availability.} The analysis plan, decision rules and claims were frozen on 12 October 2026, with file hashes in a local repository, after the dose had been computed and before any survey year after 2022 was read; the plan was not registered publicly. Two deviations were logged before those years were read: the 2018 preventive visit year was dropped, and a pilot showed that a bounded null for preventive visits was out of reach. The resampling run was lost to a machine stop and rerun with the same code and seed. Among the exploratory analyses, three choices changed after internal review and are logged: a trend correction anchored on 2022 was replaced by a trend fitted on 2016--2019; a pass-through benchmark that divided all-income enrollment by low-income children was replaced by the proportional one; and a non-cumulative relative-magnitude bound was replaced by the cumulative one. The Holm family is the 25 subgroup estimates, where the protocol said 30: the protocol counted the five full-sample estimates as subgroups by mistake, which we noted after the run. We fix the replication test now: the same model and comparison, survey year 2026 against 2021--2022, preventive visit among children aged 0 to 5; a relative fall with a 95\% interval below zero would replicate the result. All data are public, and the plan, file hashes, code and run records are available at \repourl. The NSCH, enrollment and renewal files are public and de-identified; this secondary analysis involved no contact with participants and no ethics review was required.
+
+\section{Conclusion}
+
+A pre-specified design that used each state's administrative disenrollment as the exposure could not tell whether the Medicaid unwinding cost children care, because the survey showed only about a quarter to a third of the coverage loss the counts implied. Comparing income groups instead, low-income children had a larger rise in coverage gaps after the unwinding than higher-income children, and low-income children aged 0 to 5 had fewer preventive visits relative to higher-income peers, an exploratory result to test with the 2026 survey and with person-level data.
+
+\begin{credits}
+\subsubsection{\discintname}
+The authors have no competing interests to declare that are relevant to the content of this article.
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

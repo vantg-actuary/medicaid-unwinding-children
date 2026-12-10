@@ -1,0 +1,44 @@
+{
+ "R0": {
+  "verdict": "supports",
+  "status": "reproduction",
+  "evidence": "Measured -2.73 (-3.71 to -1.74) against the reported -3.1; difference 0.37, tolerance 1.5.",
+  "source": "runs/E2-A3-D0-s0/a1/metrics.json"
+ },
+ "C0": {
+  "verdict": "inconclusive",
+  "status": "premise, not confirmatory",
+  "evidence": "Dose coefficient on public coverage -1.34 (-4.25 to 1.56) points per 10-point larger decline (95% interval); design check p = 0.028.",
+  "source": "runs/E3-A1-D1-s0/a1/metrics.json"
+ },
+ "C1": {
+  "verdict": "inconclusive",
+  "status": "confirmatory",
+  "evidence": "Dose coefficient on preventive visit 0.18 (-2.21 to 2.57) points per 10-point larger decline (97.5% interval); standard error 1.03; design check p = 0.403 (3 restrictions).",
+  "source": "runs/E3-A1-D1-s0/a1/metrics.json"
+ },
+ "C2": {
+  "verdict": "inconclusive",
+  "status": "exploratory: design check rejected, A1 not credible for this outcome",
+  "evidence": "Dose coefficient on unmet need 0.67 (-0.37 to 1.71) points per 10-point larger decline (97.5% interval); standard error 0.45; design check p = 0.041 (4 restrictions). Triple difference A4 (95% interval): 0.39 (-0.53 to 1.30) (`runs/E4-A4-D1-s0/a1/metrics.json`).",
+  "source": "runs/E3-A1-D1-s0/a1/metrics.json"
+ },
+ "C3": {
+  "verdict": "inconclusive",
+  "status": "mechanism, not confirmatory",
+  "evidence": "Dose coefficients (95% intervals): insurance gap, past 12 months 0.79 (-1.66 to 3.25), design check p = 0.320; uninsured now -0.16 (-2.00 to 1.67), design check p = 0.745.",
+  "source": "runs/E3-A1-D1-s0/a1/metrics.json"
+ },
+ "C4": {
+  "verdict": "inconclusive",
+  "status": "equivalence, not confirmatory",
+  "evidence": "Placebo group (400% of poverty or more), dose coefficients (95% intervals): preventive visit -0.57 (-2.87 to 1.74); unmet need 0.28 (-0.01 to 0.56).",
+  "source": "runs/E4b-A5-D2-s0/a1/metrics.json"
+ },
+ "C5": {
+  "verdict": "moot",
+  "status": "mechanism",
+  "evidence": "No outcome showed the association under A1, so there is no association whose source could be separated; the A6 coefficients are in table T4.",
+  "source": "runs/E4-A6-D1-s0/a1/metrics.json"
+ }
+}

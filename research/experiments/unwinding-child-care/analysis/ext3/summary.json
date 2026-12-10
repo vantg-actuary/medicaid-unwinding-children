@@ -1,0 +1,14 @@
+{
+ "placebo_first_stage": {
+  "slope": 0.04124642727245325,
+  "lo95": -2.3853955322192952,
+  "hi95": 2.4678883867642014,
+  "states": 50
+ },
+ "window_dropped": [
+  "AZ",
+  "RI"
+ ],
+ "window_corr_with_dose": 0.9482506564883876,
+ "seconds": 46.33247208595276
+}
